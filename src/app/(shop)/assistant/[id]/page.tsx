@@ -43,7 +43,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         const total = est.every((e) => e.delivered_mnt != null) ? est.reduce((s, e) => s + e.delivered_mnt!, 0) : null;
         const cargo = est.every((e) => e.cargo_included);
         return (
-          <Panel key={pick.kind} title={t(`pick.${pick.kind}`)} action={<p className="num text-right"><span className="text-lg font-semibold">{total != null ? mnt(total) : t("product.no_rate_short")}</span>{total != null && <span className="block text-sm text-muted-foreground">{t(cargo ? "assistant.delivered" : "assistant.delivered_no_cargo")}</span>}</p>}>
+          <Panel key={pick.kind} title={t(`pick.${pick.kind}`)} action={<p className="num sm:text-right"><span className="text-lg font-semibold">{total != null ? mnt(total) : t("product.no_rate_short")}</span>{total != null && <span className="block text-sm text-muted-foreground">{t(cargo ? "assistant.delivered" : "assistant.delivered_no_cargo")}</span>}</p>}>
             {pick.over_budget && <Note tone="warning" className="mb-4">{t("assistant.over_budget")}</Note>}
             <p className="max-w-prose">{pick.why}</p>
             <div className="mt-5 space-y-6">{items.map((p) => {

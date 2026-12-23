@@ -25,7 +25,8 @@ export function parseMarketplaceUrl(input: string): ParsedUrl | null {
   }
   if (on(h, "yangkeduo.com", "pinduoduo.com")) {
     const id = digits(u.searchParams.get("goods_id"));
-    return id ? { marketplace: "pinduoduo", externalId: id, url: `https://mobile.yangkeduo.com/goods.html?goods_id=${id}` } : short("pinduoduo");
+    const sign = u.searchParams.get("goods_sign")?.match(/^[\w-]{8,200}$/)?.[0]; // how the official API identifies products
+    return id ? { marketplace: "pinduoduo", externalId: id, url: `https://mobile.yangkeduo.com/goods.html?goods_id=${id}` } : sign ? { marketplace: "pinduoduo", externalId: sign, url: `https://mobile.yangkeduo.com/goods.html?goods_sign=${encodeURIComponent(sign)}` } : short("pinduoduo");
   }
   if (on(h, "1688.com")) {
     const id = digits(u.pathname.match(/\/offer\/(\d+)\.html/)?.[1]) ?? digits(u.searchParams.get("offerId"));

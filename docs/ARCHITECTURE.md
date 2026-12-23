@@ -28,8 +28,8 @@ The web app validates input and presents results. It is not trusted with money o
 
 ```
 src/app/(shop)      customer pages            src/lib/marketplace  adapters, URL parsing, ingestion
-src/app/agent       purchasing agent desk     src/lib/ai           LLM provider, shopping pipeline, review analysis
-src/app/admin       administration            src/lib/payments     QPay, bank transfer
+src/app/(staff)     agent desk, admin         src/lib/ai           LLM provider, shopping pipeline, review analysis
+src/app/actions     server actions            src/lib/payments     QPay, bank transfer
 src/app/api         streaming, webhooks, cron src/lib/purchasing   automated purchase gateway
 src/proxy.ts        session refresh, CSP      src/lib/i18n         mn / en / zh strings
 supabase/migrations schema, functions, RLS    tests/               unit, database, end-to-end

@@ -23,8 +23,8 @@ export default async function StaffLayout({ children }: { children: ReactNode })
   ];
   return (
     <I18nProvider locale={locale} messages={messagesFor(locale, true)}>
-      <header className="bg-deep text-deep-foreground"><div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
-        <p className="font-heading font-bold">{process.env.NEXT_PUBLIC_SITE_NAME || "Shoping"} <span className="font-normal text-deep-muted">{t("staff.area")}</span></p>
+      <header className="bg-deep text-deep-foreground"><div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 whitespace-nowrap">
+        <p className="font-heading font-bold">{process.env.NEXT_PUBLIC_SITE_NAME || "Shoping"} <span className="hidden font-normal text-deep-muted sm:inline">{t("staff.area")}</span></p>
         <div className="flex items-center gap-3 text-sm"><LocaleSwitch locale={locale} label={t("nav.language")} /><Link href="/" className="hover:underline">{t("staff.to_shop")}</Link><form action={signOut}><button className="min-h-10 hover:underline">{t("auth.sign_out")}</button></form></div></div></header>
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-5 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8"><SideNav label={t("staff.area")} items={items} /><main className="min-w-0">{children}</main></div>
     </I18nProvider>
