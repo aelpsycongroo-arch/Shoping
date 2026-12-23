@@ -2,6 +2,8 @@
 
 ## 1. Supabase
 
+The `shoping` project (`qkvcqgrfaltfjilzvays`, Seoul) already exists with every migration applied, so skip steps 1 and 2 for it. They are for a second environment.
+
 1. Create a project. Singapore, Tokyo or Seoul are the nearest regions to Mongolia.
 2. Apply the migrations:
 
@@ -15,7 +17,7 @@
 3. **Authentication → URL configuration**: site URL `https://your-domain`, redirect URL `https://your-domain/**`.
 4. **Authentication → Email**: keep "confirm email" on, set the minimum password length to 8, and connect your own SMTP service. Supabase's built-in sender is only meant for testing.
 5. Google sign-in (optional): create an OAuth client in Google Cloud, enable Google under **Providers**, then set `NEXT_PUBLIC_GOOGLE_AUTH=true`.
-6. Run the security and performance advisors and read what they report.
+6. Run the security and performance advisors. Warnings that signed-in users can call `SECURITY DEFINER` functions are expected: those functions are the app's only way to change orders, and each checks the caller itself.
 
 ## 2. Vercel
 

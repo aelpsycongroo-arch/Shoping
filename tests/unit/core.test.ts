@@ -67,7 +67,7 @@ describe("messages", () => {
 
 it("explains every error the database can raise", async () => {
   const fs = await import("node:fs");
-  const sql = fs.readFileSync("supabase/migrations/20261223000200_functions.sql", "utf8");
+  const sql = fs.readFileSync("supabase/migrations/20261223144648_functions.sql", "utf8");
   const codes = [...sql.matchAll(/raise exception '([a-z_]+)'/g)].map((m) => m[1]);
   const quote = [...sql.matchAll(/then '([a-z_]+)'\n/g)].map((m) => m[1]);
   const src = (fs.readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(`src/${f}`, "utf8")).join("\n");

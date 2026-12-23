@@ -14,7 +14,7 @@ Browser ── Next.js on Vercel ──┬── Supabase (Postgres + RLS, Auth,
 
 | Rule | Enforced in |
 | --- | --- |
-| Who can see or change a row | Postgres RLS and grants (`20261223000300_security.sql`) |
+| Who can see or change a row | Postgres RLS and grants (`20261223145741_security.sql`) |
 | Prices, fees, totals | `app.compute_quote()`. Checkout and order creation call the same function |
 | One order per confirmation | per-user lock + unique idempotency key in `place_order()` |
 | "Paid" needs a verified payment | trigger `guard_status`; applies to the service role too |
