@@ -1,0 +1,3 @@
+export const STATUSES = ["draft", "awaiting_payment", "payment_received", "awaiting_purchasing", "purchasing", "purchased", "seller_preparing", "shipped_to_china_warehouse", "arrived_china_warehouse", "in_international_transit", "arrived_mongolia", "ready_for_pickup", "delivered", "cancelled", "refunded"] as const;
+/** Steps staff may apply to several orders at once. Purchase and payment steps need evidence per order. */
+export const BULK_STEPS = ["seller_preparing", "shipped_to_china_warehouse", "arrived_china_warehouse", "in_international_transit", "arrived_mongolia", "ready_for_pickup", "delivered"] as const;
