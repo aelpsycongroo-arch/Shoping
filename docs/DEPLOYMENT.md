@@ -25,7 +25,7 @@ The `shoping` project (`qkvcqgrfaltfjilzvays`, Seoul) already exists with every 
 2. Add the variables from `.env.example`. `NEXT_PUBLIC_SITE_URL` must be the final https address: QPay callbacks and email links use it. Mark every key without `NEXT_PUBLIC_` as sensitive.
 3. Use a separate Supabase project for preview deployments, so tests never touch real orders.
 4. Set the function region close to the database.
-5. `vercel.json` checks missed QPay payments every hour. Vercel's free plan only allows daily jobs, so use a paid plan or change the schedule. Assistant requests may run for up to 300 seconds; check your plan allows that.
+5. `vercel.json` checks missed QPay payments once a day (04:17 in Ulaanbaatar), because Vercel's free plan rejects anything more frequent. On a paid plan with QPay switched on, change the schedule to `17 * * * *` for an hourly check. Each run looks back three days. Assistant requests may run for up to 300 seconds; check your plan allows that.
 
 ## 3. First setup
 

@@ -64,7 +64,7 @@ Implement `MarketplaceAdapter` in `src/lib/marketplace/types.ts`, return `Normal
 
 Set `QPAY_BASE_URL`, `QPAY_USERNAME`, `QPAY_PASSWORD`, `QPAY_INVOICE_CODE` and `PAYMENT_CALLBACK_SECRET`. Start on the sandbox, `https://merchant-sandbox.qpay.mn`.
 
-QPay does not sign its callback. Ours carries an HMAC we generate, and even a valid callback is only a prompt: the server then asks QPay's `/v2/payment/check` what was paid. An hourly job re-checks pending invoices in case a callback was lost. Refunds are made in QPay or by bank transfer and then recorded with their reference.
+QPay does not sign its callback. Ours carries an HMAC we generate, and even a valid callback is only a prompt: the server then asks QPay's `/v2/payment/check` what was paid. A scheduled job (daily by default, see DEPLOYMENT.md) re-checks pending invoices in case a callback was lost. Refunds are made in QPay or by bank transfer and then recorded with their reference.
 
 ## Sources
 
